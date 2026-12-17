@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">My Home AI Design</string>
+    <string name="splash_tagline">Transform Your Space with AI</string>
+    <string name="choose_language_title">Choose Your Language</string>
+    <string name="choose_language_subtitle">Select your preferred language to continue.</string>
+    <string name="continue_btn">Continue</string>
+
+    <string name="welcome_greeting">Welcome to My Home AI Design</string>
+    <string name="home_heading">Design Your Dream Home</string>
+    <string name="home_subtitle">Explore ideas and transform your space with AI.</string>
+
+    <string name="card_room_ai_title">Room Design with AI</string>
+    <string name="card_room_ai_sub">Transform your room</string>
+    <string name="card_home_ai_title">Home Design with AI</string>
+    <string name="card_home_ai_sub">Redesign your home</string>
+    <string name="start_designing">Start Designing</string>
+    <string name="explore_designs">Explore Designs</string>
+
+    <string name="cat_home">Home Design</string>
+    <string name="cat_home_sub">Beautiful home inspirations</string>
+    <string name="cat_room">Room Design</string>
+    <string name="cat_room_sub">Explore stylish interiors</string>
+    <string name="cat_garden">Garden</string>
+    <string name="cat_garden_sub">Create beautiful outdoor spaces</string>
+    <string name="cat_flooring">Flooring</string>
+    <string name="cat_flooring_sub">Discover modern flooring</string>
+    <string name="cat_wall">Wall Design</string>
+    <string name="cat_wall_sub">Upgrade your walls</string>
+    <string name="cat_references">References</string>
+    <string name="cat_references_sub">Explore creative ideas</string>
+    <string name="cat_replace">Replace</string>
+    <string name="cat_replace_sub">Replace furniture and objects</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="ai_screen_title">Create Your Dream Design</string>
+    <string name="ai_screen_subtitle">Upload a photo and let AI transform your space.</string>
+    <string name="upload_from_gallery">Upload from Gallery</string>
+    <string name="take_photo">Take a Photo</string>
+    <string name="generate_with_ai">Generate with AI</string>
+    <string name="prompt_hint">Describe your dream design...</string>
+    <string name="prompt_placeholder">Make this room look luxurious with beige furniture, warm lighting and modern decoration.</string>
+
+    <string name="result_ready_title">Your New Design Is Ready!</string>
+    <string name="save_to_gallery">Save to Gallery</string>
+    <string name="share_design">Share Design</string>
+    <string name="generate_again">Generate Again</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="design_saved_msg">Design saved successfully!</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="change_language">Change Language</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_conditions">Terms &amp; Conditions</string>
+    <string name="about_app">About App</string>
+    <string name="share_app">Share App</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="favorites_empty">No favorites yet. Tap the heart on any design you love!</string>
+    <string name="search_hint">Search styles, rooms, or ideas...</string>
+</resources>

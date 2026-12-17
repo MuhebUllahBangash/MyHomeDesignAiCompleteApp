@@ -1,0 +1,8 @@
+name = "my-home-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+account_id = "15873811d62021c16ffdd53dc82486a4"
+workers_dev = true
+
+[ai]
+binding = "AI"
