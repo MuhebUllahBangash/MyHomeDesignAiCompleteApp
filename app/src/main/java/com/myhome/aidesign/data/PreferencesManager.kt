@@ -5,19 +5,26 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.myhome.aidesign.models.LanguageOption
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 
 val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "my_home_ai_prefs")
 
 class PreferencesManager(private val context: Context) {
 
     companion object {
+        const val DAILY_FREE_LIMIT = 2
+
         private val KEY_LANGUAGE_SELECTED = booleanPreferencesKey("language_selected")
         private val KEY_LANGUAGE_CODE = stringPreferencesKey("language_code")
+        private val KEY_DAILY_DATE = stringPreferencesKey("daily_usage_date")
+        private val KEY_DAILY_COUNT = intPreferencesKey("daily_usage_count")
 
         val supportedLanguages = listOf(
             LanguageOption("en", "English", "English", "\uD83C\uDDFA\uD83C\uDDF8"),
@@ -38,6 +45,27 @@ class PreferencesManager(private val context: Context) {
 
     val selectedLanguageCode: Flow<String> = context.appDataStore.data.map { prefs ->
         prefs[KEY_LANGUAGE_CODE] ?: "en"
+    }
+
+    val remainingFreeToday: Flow<Int> = context.appDataStore.data.map { prefs ->
+        val today = LocalDate.now().toString()
+        val savedDate = prefs[KEY_DAILY_DATE]
+        val used = if (savedDate == today) (prefs[KEY_DAILY_COUNT] ?: 0) else 0
+        (DAILY_FREE_LIMIT - used).coerceIn(0, DAILY_FREE_LIMIT)
+    }
+
+    suspend fun canGenerateFreeToday(): Boolean {
+        return remainingFreeToday.first() > 0
+    }
+
+    suspend fun recordFreeGenerationUsed() {
+        val today = LocalDate.now().toString()
+        context.appDataStore.edit { prefs ->
+            val savedDate = prefs[KEY_DAILY_DATE]
+            val currentUsed = if (savedDate == today) (prefs[KEY_DAILY_COUNT] ?: 0) else 0
+            prefs[KEY_DAILY_DATE] = today
+            prefs[KEY_DAILY_COUNT] = currentUsed + 1
+        }
     }
 
     suspend fun saveLanguage(code: String) {

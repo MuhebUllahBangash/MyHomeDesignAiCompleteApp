@@ -10,6 +10,7 @@ import com.myhome.aidesign.config.AppConfig
 import com.myhome.aidesign.models.AiGenerationRequest
 import com.myhome.aidesign.models.AiGenerationResult
 import com.myhome.aidesign.models.AiMode
+import com.myhome.aidesign.models.LimitReason
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -83,9 +84,24 @@ class ServerlessAIImageService(private val context: Context) : AIImageService {
                     val contentType = response.header("Content-Type").orEmpty()
                     if (!response.isSuccessful) {
                         val errBody = response.body?.string().orEmpty()
-                        val msg = runCatching { JSONObject(errBody).optString("error") }.getOrNull()
-                            ?.takeIf { it.isNotBlank() }
-                            ?: "AI service returned HTTP ${response.code}."
+                        val jsonErr = runCatching { JSONObject(errBody) }.getOrNull()
+                        val codeStr = jsonErr?.optString("code").orEmpty()
+                        val msg = jsonErr?.optString("error")?.takeIf { it.isNotBlank() }
+                            ?: errBody.ifBlank { "AI service returned HTTP ${response.code}." }
+
+                        val lower = (codeStr + " " + msg).lowercase()
+                        val isQuotaExhausted = response.code == 429 ||
+                            codeStr == "DAILY_QUOTA_EXHAUSTED" ||
+                            lower.contains("quota") ||
+                            lower.contains("neuron") ||
+                            lower.contains("rate limit") ||
+                            lower.contains("limit exceeded") ||
+                            lower.contains("exhausted") ||
+                            lower.contains("too many requests")
+
+                        if (isQuotaExhausted) {
+                            return@withContext AiGenerationResult.DailyLimitReached(LimitReason.GLOBAL_QUOTA_EXHAUSTED)
+                        }
                         return@withContext AiGenerationResult.Error(msg)
                     }
 

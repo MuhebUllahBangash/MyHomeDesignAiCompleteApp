@@ -14,6 +14,11 @@ enum class AiMode(val id: String, val displayName: String) {
     }
 }
 
+enum class LimitReason {
+    USER_DAILY_LIMIT,
+    GLOBAL_QUOTA_EXHAUSTED
+}
+
 data class LanguageOption(
     val code: String,
     val englishName: String,
@@ -32,6 +37,7 @@ data class AiGenerationRequest(
 
 sealed interface AiGenerationResult {
     data class Success(val generatedImageUri: Uri) : AiGenerationResult
+    data class DailyLimitReached(val reason: LimitReason) : AiGenerationResult
     data class NotConfigured(val title: String, val message: String) : AiGenerationResult
     data class Error(val message: String) : AiGenerationResult
 }
